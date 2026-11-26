@@ -131,6 +131,8 @@ def _print_shop(shop: dict) -> None:
     print(f"{shop['title']} - {shop['vendor']}  ({shop['productType']})")
     if shop.get("tags"):
         print("tags: " + ", ".join(shop["tags"]))
+    if shop.get("page"):
+        print("shop: " + shop["page"])
     if shop.get("description"):
         print("\n" + shop["description"].strip())
 
