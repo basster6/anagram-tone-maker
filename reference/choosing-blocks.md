@@ -123,6 +123,11 @@ mid-forward dynamic, rolled-off vintage tube, a scooped kick mic that is already
 a smile curve. Choosing the right one does the job that two EQ blocks were about
 to do badly. Check `reference/what-blocks-model.md` before adding a treble boost.
 
+**Set Bassknob STD's `Channel` to 0 unless the tone is metal.** The control
+shows as "Dirt" and defaults to 1, so a preset that leaves it unset gets the
+Dirt channel, which only does a clanky metal tone. The player's own presets run
+it clean.
+
 **Read an envelope filter's manual before setting its direction.** Which sign of
 a bipolar range sweeps up, and whether the frequency control is where the filter
 rests or where it ends up, differs between blocks. Guessing produced a Cognate
