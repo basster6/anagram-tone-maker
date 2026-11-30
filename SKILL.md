@@ -172,6 +172,28 @@ python3 tools/cli.py capture 20 --save take.wav
 python3 tools/cli.py reamp take.wav --slot 18C
 ```
 
+### Matching volume across presets
+
+When the player asks for presets (or scenes) to come out equally loud, the
+reference is their own playing, not a test tone:
+
+1. `capture` 20-30 s while they play as they would on stage — loud and soft
+   passages, the low string. This is the only step where they play; tell them to
+   stop and take their hands off the strings before anything else runs.
+2. `reamp` that take through each slot, and each scene that matters
+   (`--slot 02C --scene 2`). Read *Loudness of the playing*: the wet LUFS.
+3. Pick the reference (the preset they named, or the one they use most) and, for
+   every other preset or scene, change the output level by the LUFS difference: a
+   Gain block at the end of the chain if it has one, otherwise the last block's
+   output or a new Gain block. Save, then reamp once more to confirm within 1 dB.
+4. If they ask for sweeps, `measure --take <the capture>` sweeps at the take's
+   average level, so the overall gain is read at their real touch. Its figure
+   agrees with the reamp one on clean presets; on drives and compressors trust the
+   reamp, and say which you used.
+
+`--scene` switches the pedal to scene mode; say so, and switch it back if they use
+preset mode.
+
 ### The studio page — working on a tone together
 
 `python3 tools/cli.py studio` (run it in the background) serves

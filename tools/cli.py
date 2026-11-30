@@ -19,10 +19,10 @@ Command line front end for the Anagram tone maker skill.
     python3 tools/cli.py tuner | tap
     python3 tools/cli.py delete 41A --yes [--any-firmware]
     python3 tools/cli.py setup [--force]
-    python3 tools/cli.py measure [--quick] [--slot 18C] [--save m.json]
+    python3 tools/cli.py measure [--quick] [--slot 18C] [--scene 2] [--take take.wav | --level -20] [--save m.json]
     python3 tools/cli.py compare before.json after.json
     python3 tools/cli.py capture 20 [--save take.wav]
-    python3 tools/cli.py reamp take.wav [--slot 18C] [--save wet.wav]
+    python3 tools/cli.py reamp take.wav [--slot 18C] [--scene 2] [--save wet.wav]
     python3 tools/cli.py studio [--port 8765]
     python3 tools/cli.py inbox
     python3 tools/cli.py say "message for the player"
@@ -389,12 +389,31 @@ def _option(rest: list[str], name: str) -> str | None:
     return None
 
 
-def _load_slot(slot: str | None) -> None:
-    """Switch preset before measuring, and give the chain a moment to settle."""
+def _load_slot(slot: str | None, scene: str | None = None) -> None:
+    """Switch preset (and scene) before measuring, and give the chain a moment to settle."""
+    import time
     if slot:
-        import time
         cmd_goto(slot)
         time.sleep(1.5)
+    if scene:
+        cmd_mode("scene")
+        cmd_scene(scene)
+        time.sleep(1.0)
+
+
+def _read_take(path: str):
+    """A dry take as mono float32 at the pedal's rate, or None with the reason printed."""
+    import measure
+    from scipy.io import wavfile
+    rate, dry = wavfile.read(path)
+    if rate != measure.FS:
+        print(f"{path} is {rate} Hz; the pedal runs at {measure.FS}.")
+        return None
+    if dry.ndim > 1:
+        dry = dry.mean(axis=1)
+    if dry.dtype.kind == "i":
+        dry = dry / float(2 ** (8 * dry.dtype.itemsize - 1))
+    return dry.astype("float32")
 
 
 def cmd_measure(rest: list[str]) -> int:
@@ -402,8 +421,17 @@ def cmd_measure(rest: list[str]) -> int:
     import measure
     import studio
     slot = _option(rest, "--slot")
-    _load_slot(slot)
-    report = measure.measure_all(quick="--quick" in rest)
+    level = _option(rest, "--level")
+    take = _option(rest, "--take")
+    if take:
+        # A sine's RMS is 3 dB under its peak: sweep with the take's average energy.
+        dry = _read_take(take)
+        if dry is None:
+            return 2
+        level = round(measure.db(measure.rms(dry)) + 3, 1)
+        print(f"Sweeping at {level} dBFS peak, the average level of {take}.")
+    _load_slot(slot, _option(rest, "--scene"))
+    report = measure.measure_all(quick="--quick" in rest, level_dbfs=float(level) if level else None)
     print(measure.summary(report))
     ident = studio.save_measurement(report, _option(rest, "--label") or slot or "current", slot)
     print(f"In the studio as {ident}")
@@ -448,18 +476,12 @@ def cmd_capture(rest: list[str]) -> int:
 def cmd_reamp(rest: list[str]) -> int:
     """Run a recorded dry take through a preset, and say what the preset did to it."""
     import measure
-    from scipy.io import wavfile
-    rate, dry = wavfile.read(rest[0])
-    if rate != measure.FS:
-        print(f"{rest[0]} is {rate} Hz; the pedal runs at {measure.FS}.")
+    dry = _read_take(rest[0])
+    if dry is None:
         return 2
-    if dry.ndim > 1:
-        dry = dry.mean(axis=1)
-    if dry.dtype.kind == "i":
-        dry = dry / float(2 ** (8 * dry.dtype.itemsize - 1))
     slot = _option(rest, "--slot")
-    _load_slot(slot)
-    wet = measure.reamp(dry.astype("float32"))
+    _load_slot(slot, _option(rest, "--scene"))
+    wet = measure.reamp(dry)
     analysis = measure.analyze_performance(dry, wet)
     print(measure.performance_summary(analysis))
     import studio

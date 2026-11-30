@@ -196,11 +196,14 @@ def set_mode(mode: str) -> str:
 
 
 @mcp.tool(annotations=PLAY)
-def measure(name: str = "", quick: bool = True, slot: str = "") -> str:
-    """Measure the tone playing now (or a stored slot) with test signals: frequency
-    response, distortion, dynamics, noise. Makes sound. quick takes about 15 s, a full
-    run about a minute. Give a name to keep the result for compare_measurements."""
-    args = ["measure", *(["--quick"] if quick else []), *(["--slot", slot] if slot else [])]
+def measure(name: str = "", quick: bool = True, slot: str = "", scene: str = "", take: str = "") -> str:
+    """Measure the tone playing now (or a stored slot, and scene 1-8 of it) with test
+    signals: frequency response, distortion, dynamics, noise. Makes sound. quick takes
+    about 15 s, a full run about a minute. take names a capture: the sweep then runs at
+    that player's average level, so drives and amps are judged at their real touch.
+    Give a name to keep the result for compare_measurements."""
+    args = ["measure", *(["--quick"] if quick else []), *(["--slot", slot] if slot else []),
+            *(["--scene", scene] if scene else []), *(["--take", _named(take, ".wav")] if take else [])]
     if name:
         args += ["--save", _named(name, ".json"), "--label", name]
     return _cli(*args)
@@ -220,10 +223,11 @@ def capture(name: str, seconds: int = 20) -> str:
 
 
 @mcp.tool(annotations=PLAY)
-def reamp(take: str, slot: str = "", name: str = "") -> str:
-    """Send a captured dry take through the tone playing now (or a stored slot) and
-    analyse the result. Makes sound."""
-    args = ["reamp", _named(take, ".wav"), *(["--slot", slot] if slot else [])]
+def reamp(take: str, slot: str = "", name: str = "", scene: str = "") -> str:
+    """Send a captured dry take through the tone playing now (or a stored slot, and
+    scene 1-8 of it) and analyse the result, including its loudness in LUFS. Makes sound."""
+    args = ["reamp", _named(take, ".wav"), *(["--slot", slot] if slot else []),
+            *(["--scene", scene] if scene else [])]
     if name:
         args += ["--save", _named(name, ".wav")]
     return _cli(*args)

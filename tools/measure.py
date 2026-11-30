@@ -323,13 +323,16 @@ def measure_noise(rig: Rig) -> dict:
     }
 
 
-def measure_all(rig: Rig | None = None, quick: bool = False, notify=print) -> dict:
+def measure_all(rig: Rig | None = None, quick: bool = False, notify=print,
+                level_dbfs: float | None = None) -> dict:
+    """level_dbfs sweeps at that peak level instead of the fixed test levels."""
     rig = rig or Rig()
     rig.wait_for_quiet(notify=notify)
     started = time.time()
+    levels = [level_dbfs] if level_dbfs is not None else SWEEP_LEVELS_DBFS[:1] if quick else SWEEP_LEVELS_DBFS
     report = {
         "noise": measure_noise(rig),
-        "response": [measure_response(rig, lv) for lv in (SWEEP_LEVELS_DBFS[:1] if quick else SWEEP_LEVELS_DBFS)],
+        "response": [measure_response(rig, lv) for lv in levels],
     }
     if not quick:
         report["distortion"] = measure_distortion(rig)
@@ -459,6 +462,29 @@ def reamp(dry, rig: Rig | None = None, tail: float = 3.0):
     return wet[lag:]
 
 
+# ITU-R BS.1770 K-weighting at 48 kHz: a high shelf, then a high-pass.
+_K_STAGES = (([1.53512485958697, -2.69169618940638, 1.19839281085285], [1.0, -1.69065929318241, 0.73248077421585]),
+             ([1.0, -2.0, 1.0], [1.0, -1.99004745483398, 0.99007225036621]))
+
+
+def loudness(x) -> float | None:
+    """Gated integrated loudness (LUFS) of a mono signal, per BS.1770."""
+    from scipy.signal import lfilter
+    y = np.asarray(x, dtype="float64")
+    for b, a in _K_STAGES:
+        y = lfilter(b, a, y)
+    size, hop = int(FS * 0.4), int(FS * 0.1)
+    if len(y) < size:
+        return None
+    power = np.array([np.mean(y[i : i + size] ** 2) for i in range(0, len(y) - size + 1, hop)])
+    lufs = lambda p: -0.691 + 10 * np.log10(np.mean(p) + 1e-20)
+    gated = power[-0.691 + 10 * np.log10(power + 1e-20) > -70]
+    if not len(gated):
+        return None
+    gated = gated[-0.691 + 10 * np.log10(gated + 1e-20) > lufs(gated) - 10]
+    return round(float(lufs(gated)), 1)
+
+
 def _frames(x, size, hop):
     count = max((len(x) - size) // hop, 0)
     return np.stack([x[i * hop : i * hop + size] for i in range(count)]) if count else np.zeros((0, size))
@@ -490,6 +516,8 @@ def analyze_performance(dry, wet) -> dict:
         "dryRmsDbfs": round(db(rms(dry)), 1),
         "dryCrestDb": round(db(peak) - db(rms(dry)), 1),
         "wetCrestDb": round(db(np.max(np.abs(wet_aligned))) - db(rms(wet_aligned)), 1),
+        "dryLufs": loudness(dry),
+        "wetLufs": loudness(wet_aligned),
     }
 
     # Average tonal balance of the actual playing, wet relative to dry.
@@ -599,6 +627,9 @@ def performance_summary(report: dict) -> str:
         f"Peak-to-average: dry {report['dryCrestDb']} dB -> wet {report['wetCrestDb']} dB "
         f"({report['dryCrestDb'] - report['wetCrestDb']:+.1f} dB of transient squashed)",
     ]
+    if report.get("wetLufs") is not None and report.get("dryLufs") is not None:
+        lines.append(f"Loudness of the playing: wet {report['wetLufs']} LUFS, dry {report['dryLufs']} LUFS "
+                     f"({report['wetLufs'] - report['dryLufs']:+.1f} dB through the preset)")
     if "playedGainDb" in report:
         g = report["playedGainDb"]
         lines.append("Tonal balance of the actual playing, wet vs dry (relative to 200 Hz - 2 kHz;")

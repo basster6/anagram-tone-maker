@@ -80,6 +80,10 @@ that feel alike and are fixed in different places:
 - **Playing level** — peaks and average at the instrument input. This decides
   which of `measure`'s test levels describe the player's real touch. A tone
   designed at -24 dBFS and played at -8 is a different tone.
+- **Loudness of the playing** — wet and dry in LUFS (BS.1770, gated), and the
+  difference: how much louder or quieter this preset makes the player's own
+  playing. This is the number to match presets by, because it includes what drives
+  and compressors do at the player's real touch.
 - **Peak-to-average, dry vs wet** — how much transient the preset takes away. For
   percussive styles this is the number to protect.
 - **Tonal balance of the actual playing** — the same idea as the frequency
