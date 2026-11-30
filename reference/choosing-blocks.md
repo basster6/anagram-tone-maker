@@ -123,6 +123,28 @@ mid-forward dynamic, rolled-off vintage tube, a scooped kick mic that is already
 a smile curve. Choosing the right one does the job that two EQ blocks were about
 to do badly. Check `reference/what-blocks-model.md` before adding a treble boost.
 
+**Read an envelope filter's manual before setting its direction.** Which sign of
+a bipolar range sweeps up, and whether the frequency control is where the filter
+rests or where it ends up, differs between blocks. Guessing produced a Cognate
+Kinetic preset that only hissed. Kinetic, from its manual
+(cognate.audio/blocks/cognate-kinetic/manual/):
+
+- `frequency` is where the cutoff rests with no envelope (200 Hz is "classic
+  low-mid funk", higher is wah and synth). `range` moves it from there: negative
+  pulls it *down* as you dig in, the classic funk direction; positive pushes it
+  *up*, the synth direction. Magnitude is how far.
+- Low Pass is the funk shape. Band Pass is a narrow window: with a positive
+  range and the auto-sensitivity on a compressed bass it parks in the kHz and
+  leaves only hiss. Ladder at high resonance self-oscillates; back it off if
+  notes feed back.
+- `speed` is smooth (low) to snappy (high). `smooth` reshapes it: negative is
+  zippy synth stabs, positive an auto-wah glide. `lfo` positive is a sine,
+  negative sample and hold. `mix` blends the dry bass back under heavy
+  resonance; `level` trims the volume resonance and `drive` add.
+- Starting points it gives: downward funk = negative range, mid speed, Low Pass;
+  upward synth sweep = positive range, high resonance; wub = fast LFO, Ladder,
+  heavy resonance and drive.
+
 **Pressure comes from parallel compression.** A bus compressor with a blend
 control, a 3 ms attack and a moderate ratio adds density while the pick attack
 still gets through. A fast attack flattens the transients and the riff turns to
