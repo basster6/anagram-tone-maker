@@ -151,7 +151,7 @@ config for you, using the Python that runs it:
 ```
 
 It knows Claude Desktop, Codex (the app and the CLI share `~/.codex/config.toml`),
-Claude Code, Gemini CLI, Cursor and LM Studio. Restart the app afterwards.
+Claude Code, Antigravity (CLI, IDE and app), Gemini CLI, Cursor and LM Studio. Restart the app afterwards.
 
 To do it by hand instead, register it with the Python inside `.venv`, using
 absolute paths. On Windows the Python is `.venv\Scripts\python.exe`.
@@ -176,7 +176,8 @@ Claude Desktop, in *Settings > Developer > Edit Config*
 }
 ```
 
-Gemini CLI takes the same `mcpServers` block in `~/.gemini/settings.json`.
+Antigravity takes the same `mcpServers` block in `~/.gemini/config/mcp_config.json`,
+Gemini CLI in `~/.gemini/settings.json`.
 
 Codex (CLI and app), in `~/.codex/config.toml`:
 

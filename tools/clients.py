@@ -58,11 +58,15 @@ class Client:
 class JsonClient(Client):
     """Apps that list their servers under "mcpServers" in a JSON file."""
 
-    def __init__(self, key: str, label: str, config: Path, after: str) -> None:
+    def __init__(self, key: str, label: str, config: Path, after: str, probes: tuple[str, ...] = ()) -> None:
         self.key, self.label, self._config, self.after = key, label, config, after
+        self.probes = probes   # 설정 폴더가 아직 없을 때 설치 여부를 판단할 glob 패턴
 
     def config(self) -> Path:
         return self._config
+
+    def installed(self) -> bool:
+        return super().installed() or any(any(HOME.glob(p)) for p in self.probes)
 
     def _read(self) -> dict:
         path = self.config()
@@ -191,6 +195,10 @@ CLIENTS: list[Client] = [
                "Quit Claude Desktop completely and open it again."),
     CodexClient(),
     ClaudeCodeClient(),
+    # Antigravity CLI, IDE, 데스크톱 앱이 같은 파일을 읽음
+    JsonClient("antigravity", "Antigravity", HOME / ".gemini/config/mcp_config.json",
+               "Reload it with /mcp in Antigravity CLI, or restart the server under MCP in the app.",
+               (".gemini/antigravity*",)),
     JsonClient("gemini", "Gemini CLI", HOME / ".gemini/settings.json", "Start a new Gemini CLI session."),
     JsonClient("cursor", "Cursor", HOME / ".cursor/mcp.json", "Cursor picks it up in Settings > MCP."),
     JsonClient("lmstudio", "LM Studio", HOME / ".lmstudio/mcp.json", "Restart LM Studio."),
