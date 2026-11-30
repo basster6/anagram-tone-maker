@@ -176,6 +176,10 @@ class ClaudeCodeClient(Client):
 
 def _claude_desktop_dir() -> Path:
     if sys.platform == "win32":
+        # MSIX 설치본은 AppData 가 패키지 폴더로 가상화되어 그쪽 설정 파일을 읽음
+        local = Path(os.environ.get("LOCALAPPDATA") or HOME / "AppData/Local")
+        for pkg in sorted(local.glob("Packages/Claude_*")):
+            return pkg / "LocalCache/Roaming/Claude"
         return Path(os.environ.get("APPDATA") or HOME / "AppData/Roaming") / "Claude"
     if sys.platform == "darwin":
         return HOME / "Library/Application Support/Claude"
