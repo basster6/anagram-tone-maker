@@ -3,7 +3,8 @@ What a TONE3000 NAM model captures, from the model number or file name a NAM
 Loader block points at.
 
     python3 tools/cli.py nam 404427                 # or 404427.nam, or a full path
-    python3 tools/cli.py nam --key t3k_cs_... 404427   # save the API key, then look up
+    python3 tools/cli.py nam --key t3k_cs_... 404427   # check and save the API key, then look up
+    python3 tools/cli.py nam --forget                  # delete the saved key
 
 Darkglass Suite's own cache on this computer is tried first. Anything it does not
 hold comes from the TONE3000 API, which needs the player's secret key, created
@@ -84,15 +85,29 @@ class Tone3000Client:
                 raise RuntimeError(f"TONE3000 has nothing at {path}.") from None
             raise
 
+    def user(self) -> dict:
+        return self._get("/user")
+
     def lookup(self, model_id: str) -> tuple[dict, str]:
         model = self._get(f"/models/{model_id}")
         return self._get(f"/tones/{model['tone_id']}"), model.get("name") or ""
 
 
-def _key(given: str | None) -> str:
-    if given:
-        KEY_FILE.write_text(given.strip() + "\n", encoding="utf-8")
-        return given.strip()
+def has_key() -> bool:
+    return bool(os.environ.get("TONE3000_API_KEY")) or KEY_FILE.exists()
+
+
+def save_key(key: str) -> str:
+    """키를 확인한 뒤 저장하고 계정 이름 반환"""
+    key = key.strip()
+    if not key.startswith("t3k_cs_"):
+        raise RuntimeError("That is not a TONE3000 secret key. It starts with t3k_cs_.")
+    user = Tone3000Client(key).user()
+    KEY_FILE.write_text(key + "\n", encoding="utf-8")
+    return user.get("username") or ""
+
+
+def _key() -> str:
     if os.environ.get("TONE3000_API_KEY"):
         return os.environ["TONE3000_API_KEY"]
     return KEY_FILE.read_text(encoding="utf-8").strip() if KEY_FILE.exists() else ""
@@ -123,10 +138,15 @@ def describe(tone: dict, model_name: str, source: str) -> str:
 def run(args: list[str]) -> int:
     key_arg = args[args.index("--key") + 1] if "--key" in args else None
     refs = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] != "--key")]
-    key = _key(key_arg)
-    if key_arg and not refs:
-        print("Saved the TONE3000 key.")
+    if "--forget" in args:
+        KEY_FILE.unlink(missing_ok=True)
+        print("Deleted the TONE3000 key.")
         return 0
+    if key_arg:
+        print(f"Saved the TONE3000 key for {save_key(key_arg)}.")
+        if not refs:
+            return 0
+    key = _key()
     status = 0
     for ref in refs:
         model = _model_ref(ref)

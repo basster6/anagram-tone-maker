@@ -29,7 +29,7 @@ Command line front end for the Anagram tone maker skill.
     python3 tools/cli.py target "slap smile" 80=+6 700=-5 3000=+4 [--note why]
     python3 tools/cli.py analyze [dump.json]
     python3 tools/cli.py market [--all] [search-term]
-    python3 tools/cli.py nam 404427 [--key t3k_cs_...]
+    python3 tools/cli.py nam 404427 [--key t3k_cs_...] | --forget
     python3 tools/cli.py refresh-blocks
 
 `setup` is the first-run helper: it infers what it can about the rig from the
@@ -645,7 +645,8 @@ def main(argv: list[str]) -> int:
         if cmd == "status":
             from doctor import summary
             from clients import status
-            print(json.dumps({**summary(), "clients": status()}, ensure_ascii=False))
+            from tone3000 import has_key
+            print(json.dumps({**summary(), "clients": status(), "tone3000": has_key()}, ensure_ascii=False))
             return 0
         if cmd == "connect":
             from clients import run as connect
