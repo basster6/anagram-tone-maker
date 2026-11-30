@@ -282,6 +282,9 @@ Things worth knowing:
 - **Neural blocks** (`urn:darkglass:neural:*`, `urn:darkglass:neural-plugins:*`)
   are amp and pedal captures. `neural:pedal` and `neural:amp` take a `.nam` model
   file in `properties`; the `neural-plugins:*` ones are baked in and take none.
+  A TONE3000 NAM Loader names its model by number (`404427.nam`): look it up with
+  `nam` before judging the chain. Its gear type says whether the capture already
+  includes a speaker (`amp-cab`, `full-rig`) or still needs a cab after it.
 - **Output block.** `urn:darkglass-anagram:output` switches `xlrL`, `xlrR`,
   `jackL`, `jackR`, `headphones` (0 or 1 each). Set it from `rig.yaml`.
 - **FX loop.** `urn:darkglass-anagram:fxloop` is where the user's external gear

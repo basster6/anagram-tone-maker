@@ -53,6 +53,7 @@ preset-format) and how to work. It describes the work in terms of
   measure -> measure           compare -> compare_measurements
   capture -> capture           reamp -> reamp
   setup -> setup_rig           market -> market
+  nam -> lookup_nam
   goto/scene/mode -> goto_preset / set_scene / set_mode
 
 Files the guide writes to disk (a.json, take.wav) are names here: measure, capture,
@@ -138,6 +139,15 @@ def list_blocks(category: str = "") -> str:
 def get_block(uri: str) -> str:
     """One block's full parameter list, plus what the marketplace says it is."""
     return _cli("block", uri)
+
+
+@mcp.tool(annotations=READ)
+def lookup_nam(model: str, api_key: str = "") -> str:
+    """What a TONE3000 NAM model captures and whether it includes a speaker, from the
+    model number or file name in a NAM Loader block (404427.nam). Darkglass Suite's
+    cache is tried first, then the TONE3000 API, which needs the player's secret key
+    from tone3000.com > Settings > API; pass it once as api_key and it is saved."""
+    return _cli("nam", *(["--key", api_key] if api_key else []), model)
 
 
 @mcp.tool(annotations=READ)

@@ -29,6 +29,7 @@ Command line front end for the Anagram tone maker skill.
     python3 tools/cli.py target "slap smile" 80=+6 700=-5 3000=+4 [--note why]
     python3 tools/cli.py analyze [dump.json]
     python3 tools/cli.py market [--all] [search-term]
+    python3 tools/cli.py nam 404427 [--key t3k_cs_...]
     python3 tools/cli.py refresh-blocks
 
 `setup` is the first-run helper: it infers what it can about the rig from the
@@ -677,6 +678,9 @@ def main(argv: list[str]) -> int:
         if cmd == "target":          return cmd_target(rest)
         if cmd == "analyze":         return cmd_analyze(rest[0] if rest else None)
         if cmd == "market":          return cmd_market(rest)
+        if cmd == "nam":
+            from tone3000 import run as nam
+            return nam(rest)
         if cmd == "refresh-blocks":  return cmd_refresh_blocks()
     except IndexError:
         print(f'"{cmd}" needs an argument. See --help.')

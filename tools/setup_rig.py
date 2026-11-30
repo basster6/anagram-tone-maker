@@ -31,7 +31,8 @@ LOOP_URIS = {
     "urn:darkglass-anagram:return": "return",
 }
 # urn:darkglass-anagram:fxloop, FXloopIOconfig enumeration.
-LOOP_IO_NAMES = {0: "Send only", 1: "Return only", 2: "Loop", 3: "Insert (expression)"}
+LOOP_IO_NAMES = {0: "send/return, mono", 1: "send/return, mono send and stereo return",
+                 2: "send/return, stereo", 3: "insert on one TRS jack, EXP jack free"}
 
 
 def _blocks(document: dict):

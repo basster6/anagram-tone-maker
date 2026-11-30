@@ -151,6 +151,12 @@ audio.
 
 Two traps worth naming:
 
+- `FXloopIOconfig` decides which jacks the loop uses, and the loop shares a jack
+  with the expression pedal. `InsertExp` puts send and return on one TRS jack
+  (an insert cable) and leaves the EXP jack free, so an expression pedal *can* be
+  used alongside it. The `SendReturn` settings use separate send and return
+  jacks (`MM` mono, `MST` mono send and stereo return, `STST` stereo), which take
+  the jack the expression pedal would need.
 - An FX loop wired as an **insert** passes the whole signal through the loop, so
   its blend control at 100 % is *normal operation*, not "fully wet". Turning it
   down cuts the signal. Toggle the loop with the block's `enabled`, not the blend.
