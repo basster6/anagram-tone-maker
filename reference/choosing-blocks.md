@@ -201,3 +201,7 @@ When you need to save cycles: a synth or pitch block with a quality setting is
 the biggest lever, then filter slopes, then any block whose job another block in
 the chain already covers. One block that does two jobs — a combined high-pass and
 low-pass, say — buys both a slot and some headroom.
+
+Bassknob STD costs about 20% DSP the whole time it sits in a preset, bypassed in
+a scene or not. Keep the rest of a preset that holds it light, and leave it out
+of a preset that only needs it for one scene if another amp can cover that scene.
