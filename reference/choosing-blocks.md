@@ -123,6 +123,12 @@ mid-forward dynamic, rolled-off vintage tube, a scooped kick mic that is already
 a smile curve. Choosing the right one does the job that two EQ blocks were about
 to do badly. Check `reference/what-blocks-model.md` before adding a treble boost.
 
+**One cabinet block per preset, switched per scene.** When scenes want different
+cabinets, put the cabinet choice in each scene's parameters on a single block
+whose cabinet is a parameter (Bass Cab Ultimate's `cab` and `variant`) instead of
+stacking a bypassed cabinet block per scene. Factory cabinet blocks pick their
+file as a property, which scenes cannot change.
+
 **Set Bassknob STD's `Channel` to 0 unless the tone is metal.** The control
 shows as "Dirt" and defaults to 1, so a preset that leaves it unset gets the
 Dirt channel, which only does a clanky metal tone. The player's own presets run
