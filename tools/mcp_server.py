@@ -53,7 +53,8 @@ preset-format) and how to work. It describes the work in terms of
   measure -> measure           compare -> compare_measurements
   capture -> capture           reamp -> reamp
   setup -> setup_rig           market -> market
-  nam -> lookup_nam
+  nam -> lookup_nam          inbox -> read_studio_messages
+  say -> post_to_studio        target -> set_studio_target
   goto/scene/mode -> goto_preset / set_scene / set_mode
 
 Files the guide writes to disk (a.json, take.wav) are names here: measure, capture,
@@ -148,6 +149,26 @@ def lookup_nam(model: str, api_key: str = "") -> str:
     cache is tried first, then the TONE3000 API, which needs the player's secret key
     from tone3000.com > Settings > API; pass it once as api_key and it is saved."""
     return _cli("nam", *(["--key", api_key] if api_key else []), model)
+
+
+@mcp.tool()
+def read_studio_messages() -> str:
+    """Messages the player wrote on the studio page since this was last called."""
+    return _cli("inbox")
+
+
+@mcp.tool()
+def set_studio_target(name: str, points: dict[str, float], note: str = "") -> str:
+    """Overlay a goal curve on the studio page's frequency response, as gains in dB by
+    frequency in Hz, e.g. name "slap smile", points {"80": 6, "700": -5, "3000": 4}."""
+    pairs = [f"{hz}={gain:+g}" for hz, gain in points.items()]
+    return _cli("target", name, *pairs, *(["--note", note] if note else []))
+
+
+@mcp.tool()
+def post_to_studio(text: str) -> str:
+    """Post a message to the studio page, where the player reads it next to the curves."""
+    return _cli("say", text)
 
 
 @mcp.tool(annotations=READ)
