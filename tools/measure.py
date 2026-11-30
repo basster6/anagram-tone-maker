@@ -55,9 +55,20 @@ def rms(x) -> float:
     return float(np.sqrt(np.mean(np.square(x)))) if len(x) else 0.0
 
 
+# Windows 의 MME, DirectSound 는 Windows 믹서를 거치며 채널이 섞여 9번 출력이 사라짐. WDM-KS 는 9채널 그대로 사용
+HOSTAPI_PREFERENCE = ["Windows WDM-KS", "Windows WASAPI"]
+
+
 def find_device() -> tuple[int, int]:
     """(입력, 출력) 장치 번호. Windows 는 입출력이 별도 장치로 나뉘어 같은 host API 안에서 짝지음"""
-    ana = [(i, d) for i, d in enumerate(sd.query_devices()) if DEVICE_NAME.lower() in d["name"].lower()]
+    apis = sd.query_hostapis()
+
+    def rank(d: dict) -> int:
+        name = apis[d["hostapi"]]["name"]
+        return HOSTAPI_PREFERENCE.index(name) if name in HOSTAPI_PREFERENCE else len(HOSTAPI_PREFERENCE)
+
+    ana = sorted(((i, d) for i, d in enumerate(sd.query_devices()) if DEVICE_NAME.lower() in d["name"].lower()),
+                 key=lambda x: rank(x[1]))
     outs = [(i, d) for i, d in ana if d["max_output_channels"] >= OUT_CHANNELS]
     ins = [(i, d) for i, d in ana if d["max_input_channels"] >= DRY_IN]
     for o, od in outs:
