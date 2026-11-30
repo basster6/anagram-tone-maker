@@ -122,6 +122,24 @@ def check_pedal(r: Report) -> None:
                f"Saving is tested on {tested}.")
 
 
+def summary() -> dict:
+    """The few facts the desktop launcher shows; None where it could not tell."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    out = {"python": sys.executable, "root": str(ROOT), "suite": suite_running(), "pedal": None, "audio": None}
+    try:
+        import anagram
+        out["pedal"] = bool(list(anagram.hid.enumerate(anagram.VENDOR_ID, anagram.PRODUCT_ID)))
+    except (SystemExit, Exception):               # noqa: BLE001 - hidapi missing or broken
+        pass
+    try:
+        import sounddevice as sd
+        from measure import DEVICE_NAME
+        out["audio"] = any(DEVICE_NAME.lower() in d["name"].lower() for d in sd.query_devices())
+    except Exception:                             # noqa: BLE001 - missing package or PortAudio
+        pass
+    return out
+
+
 def check_audio(r: Report) -> None:
     r.section("Pedal audio (measuring)")
     try:

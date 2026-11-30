@@ -146,6 +146,7 @@ td.lv { white-space: nowrap; }
 }
 @media (min-width: 641px) { .var .sum { display: none; } }
 
+html.embed #talkcard { display: none; }
 .chat { display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow: auto; padding: 2px; }
 .msg { max-width: 88%; padding: 7px 10px; border-radius: 10px; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
 .msg.user { align-self: flex-end; background: var(--bubble-user); }
@@ -230,7 +231,7 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--border); borde
         </div>
       </section>
 
-      <section class="card">
+      <section class="card" id="talkcard">
         <h2><span data-t="talk"></span> <span class="sub" data-t="talkSub"></span></h2>
         <div class="chat" id="chat"></div>
         <div class="compose">
@@ -243,6 +244,8 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--border); borde
 </div>
 
 <script>
+// Inside the desktop app the assistant is the AI app itself, so the talk panel is hidden.
+if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");
 // ---------- language ----------
 const I18N = {
   en: {
@@ -319,7 +322,7 @@ const I18N = {
   },
 };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
-let lang = store.get("studio.lang") || ((navigator.language || "en").startsWith("ko") ? "ko" : "en");
+let lang = new URLSearchParams(location.search).get("lang") || store.get("studio.lang") || ((navigator.language || "en").startsWith("ko") ? "ko" : "en");
 const t = (k, ...a) => { const v = (I18N[lang] || I18N.en)[k] ?? I18N.en[k] ?? k; return typeof v === "function" ? v(...a) : v; };
 
 function applyLang() {

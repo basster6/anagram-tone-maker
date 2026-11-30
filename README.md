@@ -48,6 +48,9 @@ pip install hidapi numpy scipy sounddevice mcp
 python3 tools/cli.py doctor
 ```
 
+With [uv](https://docs.astral.sh/uv/), `uv sync` builds `.venv` from `pyproject.toml`
+and `uv.lock` instead, Python included.
+
 Then start `claude` or `codex` in that folder and ask for a tone, for example
 "a warm Motown tone with a verse and a chorus scene". Both pick up the skill from
 the repository (`.claude/skills/` and `.agents/skills/`). On the first run the
@@ -87,6 +90,7 @@ tools/
   build_reference.py          re-reads the catalogue from a device
   doctor.py                   checks the machine is ready (cli.py doctor)
   mcp_server.py               the same commands as MCP tools, for desktop apps
+  clients.py                  registers the MCP server with AI apps (cli.py connect)
   build_web.py                copies the reference material into web/data
   serve_web.py                serves web/ and relays AI calls for hosts without CORS
 .claude/skills/, .agents/skills/
@@ -136,8 +140,21 @@ the rest. Saving and deleting are marked as destructive, so clients ask before
 running them. The server tells the assistant to read the skill before designing
 anything. It needs `pip install mcp` in the same environment.
 
-Register it with the Python inside `.venv`, using absolute paths. On Windows the
-Python is `.venv\Scripts\python.exe`.
+The quickest way to register it is to let the command line write each app's
+config for you, using the Python that runs it:
+
+```sh
+.venv/bin/python tools/cli.py connect                  # which apps are found and connected
+.venv/bin/python tools/cli.py connect claude-desktop codex
+.venv/bin/python tools/cli.py connect --all            # every app that is installed
+.venv/bin/python tools/cli.py connect --remove cursor
+```
+
+It knows Claude Desktop, ChatGPT and Codex (which share `~/.codex/config.toml`),
+Claude Code, Cursor and LM Studio. Restart the app afterwards.
+
+To do it by hand instead, register it with the Python inside `.venv`, using
+absolute paths. On Windows the Python is `.venv\Scripts\python.exe`.
 
 Claude Code, for every project:
 
