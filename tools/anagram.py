@@ -230,6 +230,10 @@ class Anagram:
         slot_filename(). The device writes it to /data/user-files/presets/ and
         keeps the uuid the document carries, so give a new preset a fresh one.
         """
+        preset = document.get("preset")
+        if isinstance(preset, dict) and not preset.get("uuid"):
+            # uuid 가 없으면 기기가 응답하지 않고 이름 없는 슬롯만 생성
+            document = {**document, "preset": {**preset, "uuid": new_uuid()}}
         return self.call(
             "edit_anagram_presets",
             {"presets": [{"name": filename, "content": document}]},
