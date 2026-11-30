@@ -155,20 +155,20 @@ def check_audio(r: Report) -> None:
         r.line("FAIL", "audio device", "no Anagram among the audio devices",
                "Check the USB cable; on Windows also that the pedal shows up under Sound settings.")
         return
-    usable = None
     for i, d in seen:
-        api = apis[d["hostapi"]]["name"]
-        ok = d["max_output_channels"] >= OUT_CHANNELS and d["max_input_channels"] >= DRY_IN
-        usable = usable if usable is not None or not ok else (i, api)
-        r.line("OK" if ok else "INFO", f"#{i} {d['name']}",
-               f"{api}, {d['max_input_channels']} in / {d['max_output_channels']} out")
-    if usable is None:
+        r.line("INFO", f"#{i} {d['name']}",
+               f"{apis[d['hostapi']]['name']}, {d['max_input_channels']} in / {d['max_output_channels']} out")
+    try:
+        from measure import find_device
+        i, o = find_device()
+    except RuntimeError:
         fix = ("Windows' default drivers often show only 2 channels. Look for the same device under "
                "another host API above; the pedal needs 9 outputs (output 9 feeds the chain) and 3 inputs."
                if WINDOWS else f"The pedal needs {OUT_CHANNELS} outputs and {DRY_IN} inputs.")
         r.line("FAIL", "measuring", "no Anagram device with enough channels", fix)
-    else:
-        r.line("OK", "measuring", f"will use #{usable[0]} ({usable[1]})")
+        return
+    pair = f"#{o}" if i == o else f"#{i} in, #{o} out"
+    r.line("OK", "measuring", f"will use {pair} ({apis[sd.query_devices(o)['hostapi']]['name']})")
 
 
 def check_files(r: Report) -> None:

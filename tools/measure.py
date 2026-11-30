@@ -55,13 +55,21 @@ def rms(x) -> float:
     return float(np.sqrt(np.mean(np.square(x)))) if len(x) else 0.0
 
 
-def find_device() -> int:
-    for index, device in enumerate(sd.query_devices()):
-        if DEVICE_NAME.lower() in device["name"].lower() and device["max_output_channels"] >= OUT_CHANNELS:
-            return index
+def find_device() -> tuple[int, int]:
+    """(입력, 출력) 장치 번호. Windows 는 입출력이 별도 장치로 나뉘어 같은 host API 안에서 짝지음"""
+    ana = [(i, d) for i, d in enumerate(sd.query_devices()) if DEVICE_NAME.lower() in d["name"].lower()]
+    outs = [(i, d) for i, d in ana if d["max_output_channels"] >= OUT_CHANNELS]
+    ins = [(i, d) for i, d in ana if d["max_input_channels"] >= DRY_IN]
+    for o, od in outs:
+        if od["max_input_channels"] >= DRY_IN:
+            return o, o
+    for o, od in outs:
+        for i, idv in ins:
+            if idv["hostapi"] == od["hostapi"]:
+                return i, o
     raise RuntimeError(
-        "No Anagram audio device. Plug it in over USB; Darkglass Suite can stay open, "
-        "audio is a separate interface from the control one."
+        f"No Anagram audio device with {OUT_CHANNELS} outputs and {DRY_IN} inputs. Plug it in over USB; "
+        "on Windows the default drivers may show only 2 channels."
     )
 
 
