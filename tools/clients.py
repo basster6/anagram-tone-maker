@@ -89,17 +89,17 @@ class JsonClient(Client):
 
 
 class CodexClient(Client):
-    """Codex and the ChatGPT desktop app share ~/.codex/config.toml."""
+    """The Codex app and Codex CLI share ~/.codex/config.toml."""
 
-    key, label = "codex", "ChatGPT / Codex"
-    after = "Restart the ChatGPT or Codex app."
+    key, label = "codex", "Codex"
+    after = "Restart the Codex app or Codex CLI."
     HEADER = re.compile(rf'^\s*\[mcp_servers\.(?:"{NAME}"|{NAME})(?:\.[^\]]*)?\]\s*$')
 
     def config(self) -> Path:
         return Path(os.environ.get("CODEX_HOME") or HOME / ".codex") / "config.toml"
 
     def installed(self) -> bool:
-        return self.config().parent.is_dir() or Path("/Applications/ChatGPT.app").exists()
+        return self.config().parent.is_dir() or Path("/Applications/Codex.app").exists()
 
     def _lines(self) -> list[str]:
         path = self.config()
@@ -191,6 +191,7 @@ CLIENTS: list[Client] = [
                "Quit Claude Desktop completely and open it again."),
     CodexClient(),
     ClaudeCodeClient(),
+    JsonClient("gemini", "Gemini CLI", HOME / ".gemini/settings.json", "Start a new Gemini CLI session."),
     JsonClient("cursor", "Cursor", HOME / ".cursor/mcp.json", "Cursor picks it up in Settings > MCP."),
     JsonClient("lmstudio", "LM Studio", HOME / ".lmstudio/mcp.json", "Restart LM Studio."),
 ]
