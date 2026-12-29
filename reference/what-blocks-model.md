@@ -196,7 +196,7 @@ Guitar drives, new in v1.21:
 | BUS Compressor | `urn:darkglass:BUSComp` | **SSL bus compressor** — attack and release are enumerated in real ms/s |
 | Compressor / Limiter | `urn:darkglass:CompLim` | dbx 160 / Boss LMB-3 / Keeley Bassist |
 | Ignissor | `urn:darkglass:ignissor` | Multiband compressor (Darkglass original) |
-| Wauwa | `urn:darkglass:wah` | Wah, driven by expression pedal |
+| Wauwa | `urn:darkglass:wah` | Wah, driven by expression pedal. v1.20 added `Intensity` and `BypassThreshold`, the position used by `BypassAt0` |
 
 **The three compressors are not interchangeable.** The FET is fast and grabs
 transients — good for levelling fingerstyle, wrong when the attack *is* the
@@ -219,7 +219,7 @@ controlling.
 | Sublemon Octaver | `urn:darkglass:Sublemon` | MXR Blue Box / Mu-Tron Octave Divider. Mono, wave-flipping — keeps upper harmonics, raspy, aggressive |
 | Subcitri Octaver | `urn:darkglass:Subcitri` | EHX POG / Sub'n'Up / Boss OC-5. Polyphonic — tracks chords, clean, accurate, can sound sterile |
 | Pitch Shifter | `urn:darkglass:PitchShifter` | DigiTech Whammy / EHX Pitch Fork+ |
-| Pitch Bender | `urn:darkglass:PitchBender` | ±2 octaves via expression pedal |
+| Pitch Bender | `urn:darkglass:PitchBender` | ±2 octaves via expression pedal. v1.20 added `DryLevel` |
 
 **Three octavers, three different circuits.** Pick by behaviour, not by name:
 vintage round = Sublime, raspy/fuzz-octave = Sublemon, chords and accuracy =
@@ -251,3 +251,7 @@ On v1.21.1 the pedal no longer lists Tone3000 Cabinet, TONE3000 NAM Loader,
 Expression Pedal, Tuner, Mixer, LP3, the meters, the spectrum analyzer, the MIDI
 helpers or the sine generator, so the factory catalogue omits them. It still
 answers `get_plugin_info` for each.
+
+The same goes for Capture (`urn:darkglass-anagram:capture`), which v1.20 listed as
+a new block. Its parameters start and cancel a capture, send a level test signal
+and set the gear type, so it is not a tone block.
