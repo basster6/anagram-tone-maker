@@ -7,7 +7,7 @@
   const PRODUCT_ID = 0x2500;
   const TAG_BYTE = 0x01;
   const START = "DSTART", END = "DEND";
-  const TESTED_FIRMWARE = [[1, 18], [1, 19]];
+  const TESTED_FIRMWARE = [[1, 18], [1, 19], [1, 21]];
   const PRESETS_PER_BANK = 3, MAX_PRESET_SLOT = 126;
 
   function slotLabel(filename) {

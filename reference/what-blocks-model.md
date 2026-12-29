@@ -52,6 +52,36 @@ mid push. Fender (Leo, Super California) = round vintage. Mesa, Orange, G-K =
 modern aggressive. SWR (Swirl 900) and EBS (SWE TC650) = hi-fi, scooped, the
 slap/fusion end. Noble (Gentle) = clean studio DI.**
 
+## Guitar amps (new in v1.21)
+
+Attributions for the v1.21 guitar blocks, here and under overdrive, follow the
+Anagram Answers block reference linked above. "Likely" is its hedge.
+
+| Device name | URI | Models |
+|---|---|---|
+| Leonardo Deluxe | `urn:darkglass:leonardo:deluxe` | Likely Fender Deluxe Reverb |
+| Leonardo Twin | `urn:darkglass:leonardo:twin` | Likely Fender Twin Reverb |
+| Victory Amps The Deputy | `urn:darkglass:deputy` | Victory The Deputy (officially licensed) |
+| Kingpin Royal MKII Rhythm | `urn:darkglass:kingpin_rhythm` | Likely Tone King Imperial MKII, rhythm channel |
+| Kingpin Royal MKII Lead | `urn:darkglass:kingpin_lead` | Likely Tone King Imperial MKII, lead channel |
+| Patchless C-III Emerald | `urn:darkglass:patchless_ch1` | Likely Matchless DC-30, channel 1 |
+| Patchless C-III Crimson | `urn:darkglass:patchless_ch2` | Likely Matchless DC-30, channel 2 |
+| HiWoltt 103 | `urn:darkglass:hiwoltt` | Likely Hiwatt DR103 Custom 100 |
+| Admiral Supreme Drive | `urn:darkglass:supreme` | Likely Marshall 1959 Super Lead ("Plexi") |
+| Admiral JJM800 | `urn:darkglass:jjm800` | Likely Marshall JCM800, probably the 100 W 2203 |
+| Magner Delicacy Blue | `urn:darkglass:magner:blue` | Likely Bogner Ecstasy, channel 2 (blue) |
+| Magner Delicacy Red | `urn:darkglass:magner:red` | Bogner Ecstasy (named by Darkglass), likely channel 3 (red) |
+| Fruity RV100 | `urn:darkglass:fruityr100` | Likely Orange Rockerverb 100 MKIII |
+| Seattle SEA-100 | `urn:darkglass:slo100` | Likely Soldano SLO-100 |
+| Phoebe SISO | `urn:darkglass:phoebe` | Likely Peavey 5150. The 1.21.1 changelog spells it "Pheobe" |
+| Infante Triode Current | `urn:darkglass:imperial` | Likely Mesa/Boogie Dual Rectifier. Despite the URI, not the Tone King Imperial; that is Kingpin Royal |
+| Panzer V44 | `urn:darkglass:panzer` | Likely Diezel VH4 |
+| ENGL Fireball 100 | `urn:darkglass:thunderball` | ENGL Fireball 100 (E635), under its own name |
+| Fortress Kolossus | `urn:darkglass:kolossus` | Likely Fortin Meshuggah signature head |
+
+Every one of these has a `CabSim` toggle that defaults to on. Turn it off when a
+separate cabinet block follows, or the signal goes through two cabinets.
+
 ## Cabinets — selected by file, not by block
 
 `urn:darkglass-anagram:cabinet-bass` is one block with four controls. **Which**
@@ -138,6 +168,17 @@ mic decision for a purpose, and the name states that purpose.
 | Mood Fuzz *(wiki: Mood 2)* | `…neural-plugins:mood` | 3Leaf Audio Doom 2 |
 | Entropia | `urn:darkglass:entropia` | Neural DSP Parallax X — parallel, multiband distortion |
 
+Guitar drives, new in v1.21:
+
+| Device name | URI | Models |
+|---|---|---|
+| Valve Crier 808 | `urn:darkglass:crier` | Likely Ibanez TS808 Tube Screamer |
+| Indigo Carrier | `urn:darkglass:indigo` | Boss BD-2 Blues Driver (named by Darkglass) |
+| Kentauri Firenze | `urn:darkglass:kentauri` | Likely Klon Centaur. The 1.21.1 changelog calls it "Kentauri" |
+| Distant Source-1 | `urn:darkglass:dist1` | Likely Boss DS-1 Distortion |
+| Overdensity-1 | `urn:darkglass:od1` | Likely Boss OD-1 Over Drive |
+| Fuzzodon | `urn:darkglass:smiley_fuzz` | Darkglass custom design. Possibly influenced by the Arbiter Fuzz Face |
+
 ## EQ, filters and dynamics
 
 | Device name | URI | Models |
@@ -155,7 +196,7 @@ mic decision for a purpose, and the name states that purpose.
 | BUS Compressor | `urn:darkglass:BUSComp` | **SSL bus compressor** — attack and release are enumerated in real ms/s |
 | Compressor / Limiter | `urn:darkglass:CompLim` | dbx 160 / Boss LMB-3 / Keeley Bassist |
 | Ignissor | `urn:darkglass:ignissor` | Multiband compressor (Darkglass original) |
-| Wauwa | `urn:darkglass:wah` | Wah, driven by expression pedal |
+| Wauwa | `urn:darkglass:wah` | Wah, driven by expression pedal. v1.20 added `Intensity` and `BypassThreshold`, the position used by `BypassAt0` |
 
 **The three compressors are not interchangeable.** The FET is fast and grabs
 transients — good for levelling fingerstyle, wrong when the attack *is* the
@@ -178,7 +219,7 @@ controlling.
 | Sublemon Octaver | `urn:darkglass:Sublemon` | MXR Blue Box / Mu-Tron Octave Divider. Mono, wave-flipping — keeps upper harmonics, raspy, aggressive |
 | Subcitri Octaver | `urn:darkglass:Subcitri` | EHX POG / Sub'n'Up / Boss OC-5. Polyphonic — tracks chords, clean, accurate, can sound sterile |
 | Pitch Shifter | `urn:darkglass:PitchShifter` | DigiTech Whammy / EHX Pitch Fork+ |
-| Pitch Bender | `urn:darkglass:PitchBender` | ±2 octaves via expression pedal |
+| Pitch Bender | `urn:darkglass:PitchBender` | ±2 octaves via expression pedal. v1.20 added `DryLevel` |
 
 **Three octavers, three different circuits.** Pick by behaviour, not by name:
 vintage round = Sublime, raspy/fuzz-octave = Sublemon, chords and accuracy =
@@ -193,7 +234,10 @@ BigSky · Shimmer = BigSky Shimmer / Eventide Space · Spring = Fender Twin /
 Roland Cube spring. Tape, Reverse, Ping-Pong and Ping-Pong Reverse delays are
 marketplace additions.
 
-Mono and stereo variants are separate URIs (`…Reverb` vs `…ReverbStereo`).
+Mono and stereo variants are separate URIs (`…Reverb` vs `…ReverbStereo`). On
+v1.21.1 the pedal no longer lists the stereo URIs, so they are not in the factory
+catalogue and `validate` warns about them. It still answers `get_plugin_info` for
+them, and stored presets still contain them.
 
 ## Loaders and utilities
 
@@ -202,3 +246,12 @@ Neural Amp (full amp behaviour), Neural Pedal (preamps and dirt, with a Blend
 against the dry input), Neural Loader (general purpose, gain + model only), Gain
 with polarity, Output, Split, Merge, Send, Return, FX Loop, Volume Pedal,
 Expression Pedal, Tuner, meters and a sine generator.
+
+On v1.21.1 the pedal no longer lists Tone3000 Cabinet, TONE3000 NAM Loader,
+Expression Pedal, Tuner, Mixer, LP3, the meters, the spectrum analyzer, the MIDI
+helpers or the sine generator, so the factory catalogue omits them. It still
+answers `get_plugin_info` for each.
+
+The same goes for Capture (`urn:darkglass-anagram:capture`), which v1.20 listed as
+a new block. Its parameters start and cancel a capture, send a level test signal
+and set the gear type, so it is not a tone block.

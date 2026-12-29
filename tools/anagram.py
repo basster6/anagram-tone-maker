@@ -39,7 +39,7 @@ TAG_BYTE = 0x01
 CHUNK = REPORT_SIZE - 1
 START, END = b"DSTART", b"DEND"
 # Firmware lines the protocol was verified on; the catalogues come from the last one.
-TESTED_FIRMWARE = ((1, 18), (1, 19))
+TESTED_FIRMWARE = ((1, 18), (1, 19), (1, 21))
 
 # Device limits, from mod-connector's build config for this model.
 MAX_ROWS = 2
