@@ -9,7 +9,7 @@ no parameter, range or enumeration in here is guessed.
 ## What you need
 
 - A **Darkglass Anagram** and a USB cable. Saving and deleting presets is allowed on
-  firmware 1.18 and 1.19; other versions can read and audition only. Without a
+  firmware 1.18, 1.19 and 1.21; other versions can read and audition only. Without a
   pedal you can still design and validate presets.
 - **Python 3** and `pip install hidapi`. Measuring tones through the pedal also needs
   `numpy scipy sounddevice`.
@@ -244,7 +244,7 @@ python3 tools/cli.py save 17A tone.json
 Slots run `01A` to `42C` — three per bank, 126 in all. Saving refuses to clobber an
 occupied slot unless you pass `--force`, and whatever a slot held before it is
 replaced or deleted is kept in `backups/` first. Writes are refused on a firmware
-line other than 1.18 or 1.19 unless you pass `--any-firmware`.
+line other than 1.18, 1.19 or 1.21 unless you pass `--any-firmware`.
 
 ### Commands
 
