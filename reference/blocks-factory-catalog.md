@@ -1,12 +1,36 @@
 # Anagram factory block catalog
 
-The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itself. Every Anagram on this firmware has these, so a tone built only from them works on anybody's pedal.
+The stock blocks of an Anagram on firmware v1.21.1.23, read from the device itself. Every Anagram on this firmware has these, so a tone built only from them works on anybody's pedal.
 
-101 blocks, 683 parameters.
+104 blocks, 686 parameters.
 
 `sym min..max` is a range, `[a | b]` an enumeration, `(toggle)` on/off, `~` logarithmic.
 
-## Amp & Cabs  (19)
+## Amp & Cabs  (38)
+
+### Admiral JJM800  `AGR`
+`urn:darkglass:jjm800`
+
+- `master` 0..10 default 3  1dPt  — Master
+- `gain` 0..10 default 8  1dPt  — Gain
+- `bass` 0..10 default 6  1dPt  — Bass
+- `middle` 0..10 default 7  1dPt  — Middle
+- `treble` 0..10 default 2  1dPt  — Treble
+- `presence` 0..10 default 4  1dPt  — Presence
+- `output_lvl` 0..10 default 5  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
+### Admiral Supreme Drive  `ASD`
+`urn:darkglass:supreme`
+
+- `presence` 0..10 default 6  1dPt  — Presence
+- `bass` 0..10 default 4  1dPt  — Bass
+- `middle` 0..10 default 6  1dPt  — Middle
+- `treble` 0..10 default 7  1dPt  — Treble
+- `vol1` 0..10 default 6  1dPt  — Volume 1 (Bright)
+- `vol2` 0..10 default 7  1dPt  — Volume 2 (Normal)
+- `output_lvl` 0..10 default 5  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
 
 ### Artists Cabinet  `CAB`
 `urn:darkglass-anagram:cabinet-artists`
@@ -36,6 +60,33 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `vintagefilter` 0..10 default 1  1dPt  — Vintage Filter
 - `level` 0..10 default 3.5  1dPt  — Level
 
+### ENGL Fireball 100  `THB`
+`urn:darkglass:thunderball`
+
+- `gain` 0..10 default 6  1dPt  — Gain
+- `bottom` (toggle) default 0  — Bottom
+- `bass` 0..10 default 4  1dPt  — Bass
+- `middle` 0..10 default 6  1dPt  — Middle
+- `treble` 0..10 default 6  1dPt  — Treble
+- `master` 0..10 default 4  1dPt  — Master
+- `presence` 0..10 default 7  1dPt  — Presence
+- `mid_boost` (toggle) default 0  — Mid Boost
+- `output_lvl` 0..10 default 6  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
+### Fortress Kolossus  `KOL`
+`urn:darkglass:kolossus`
+
+- `volume` 1..10 default 5  1dPt  — Volume
+- `presence` 0..10 default 4  1dPt  — Presence
+- `bass` 0..10 default 7.5  1dPt  — Bass
+- `middle` 0..10 default 8  1dPt  — Middle
+- `treble` 0..10 default 4  1dPt  — Treble
+- `gain1` 1..10 default 10  1dPt  — Gain 1
+- `gain2` 1..10 default 5  1dPt  — Gain 2
+- `output_lvl` 0..10 default 5  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
 ### Fruity HB500  `FRU`
 `urn:darkglass:neural-plugins:fruity`
 
@@ -45,6 +96,17 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `mid` 0..10 default 5  1dPt  — Middle
 - `high` 0..10 default 5  1dPt  — Treble
 - `level` 0..10 default 3.5  1dPt  — Level
+
+### Fruity RV100  `FRR`
+`urn:darkglass:fruityr100`
+
+- `gain` 0..10 default 4.5  1dPt  — Gain
+- `bass` 0..10 default 6  1dPt  — Bass
+- `middle` 0..10 default 6  1dPt  — Middle
+- `treble` 0..10 default 4  1dPt  — Treble
+- `master` 0..10 default 4  1dPt  — Master
+- `output_lvl` 0..10 default 5  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
 
 ### Gentle  `GNTL`
 `urn:darkglass:neural-plugins:gentle`
@@ -83,6 +145,30 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `presence` 0..10 default 5  1dPt  — Presence
 - `output_lvl` 0..10 default 4  1dPt  — Output Level
 
+### HiWoltt 103  `HWT`
+`urn:darkglass:hiwoltt`
+
+- `master` 0..10 default 6  1dPt  — Master
+- `gain` 0..10 default 5  1dPt  — Gain
+- `bass` 0..10 default 5  1dPt  — Bass
+- `middle` 0..10 default 7  1dPt  — Middle
+- `treble` 0..10 default 6  1dPt  — Treble
+- `presence` 0..10 default 5  1dPt  — Presence
+- `output_lvl` 0..10 default 4  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
+### Infante Triode Current  `INF`
+`urn:darkglass:imperial`
+
+- `master` 0..10 default 4  1dPt  — Master
+- `gain` 0..10 default 6  1dPt  — Gain
+- `bass` 0..10 default 5  1dPt  — Bass
+- `middle` 0..10 default 4  1dPt  — Middle
+- `treble` 0..10 default 6  1dPt  — Treble
+- `presence` 0..10 default 6  1dPt  — Presence
+- `output_lvl` 0..10 default 6  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
 ### Jim Bass  `JIM`
 `urn:darkglass:JimBass`
 
@@ -102,6 +188,24 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `treble` 0..10 default 5  1dPt  — Treble
 - `level` -12..12 default 0  dB  — Level  *quickpotDefault*
 
+### Kingpin Royal MKII Lead  `KPL`
+`urn:darkglass:kingpin_lead`
+
+- `volume` 0..10 default 6  1dPt  — Volume
+- `tone` 0..10 default 6  1dPt  — Tone
+- `mid_bite` 0..10 default 3  1dPt  — Mid-Bite
+- `output_lvl` 0..10 default 4  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
+### Kingpin Royal MKII Rhythm  `KPR`
+`urn:darkglass:kingpin_rhythm`
+
+- `volume` 0..10 default 2  1dPt  — Volume
+- `treble` 0..10 default 6.5  1dPt  — Treble
+- `bass` 0..10 default 5  1dPt  — Bass
+- `output_lvl` 0..10 default 4  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
 ### Leo Bass  `LEO`
 `urn:darkglass:LeoBass`
 
@@ -110,6 +214,52 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `Bass` 0..10 default 5  1dPt
 - `Middle` 0..10 default 5  1dPt
 - `Treble` 0..10 default 2.2  1dPt
+
+### Leonardo Deluxe  `DLX`
+`urn:darkglass:leonardo:deluxe`
+
+- `input_mode` (toggle) default 0  — Input Select
+- `volume` 0..10 default 3.5  1dPt  — Volume
+- `bass` 0..10 default 5  1dPt  — Bass
+- `treble` 0..10 default 6  1dPt  — Treble
+- `output_lvl` 0..10 default 8.5  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
+### Leonardo Twin  `TWN`
+`urn:darkglass:leonardo:twin`
+
+- `input_mode` (toggle) default 0  — Input Select
+- `bright` (toggle) default 0  — Bright
+- `volume` 0..10 default 4  1dPt  — Volume
+- `bass` 0..10 default 5  1dPt  — Bass
+- `middle` 0..10 default 6  1dPt  — Middle
+- `treble` 0..10 default 6  1dPt  — Treble
+- `output_lvl` 0..10 default 7  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
+### Magner Delicacy Blue  `MDB`
+`urn:darkglass:magner:blue`
+
+- `gain` 0..10 default 5  1dPt  — Gain
+- `bass` 0..10 default 4.5  1dPt  — Bass
+- `mids` 0..10 default 6  1dPt  — Mids
+- `treble` 0..10 default 6  1dPt  — Treble
+- `presence` 0..10 default 6  1dPt  — Presence
+- `master` 0..10 default 6.5  1dPt  — Master  *quickpotDefault*
+- `output` 0..10 default 2.5  1dPt  — Output
+- `cabsim` (toggle) default 1  — CabSim
+
+### Magner Delicacy Red  `MDR`
+`urn:darkglass:magner:red`
+
+- `gain` 0..10 default 7  1dPt  — Gain
+- `bass` 0..10 default 4  1dPt  — Bass
+- `mids` 0..10 default 6  1dPt  — Mids
+- `treble` 0..10 default 7  1dPt  — Treble
+- `presence` 0..10 default 7  1dPt  — Presence
+- `master` 0..10 default 4.5  1dPt  — Master  *quickpotDefault*
+- `output` 0..10 default 7.5  1dPt  — Output
+- `cabsim` (toggle) default 1  — CabSim
 
 ### Modern ISOBRICK750  `MIC`
 `urn:darkglass:neural-plugins:modern-california-cln`
@@ -133,6 +283,38 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `midfreq` 220..2500~ default 1300  Hz  — Mid Freq
 - `treble` 0..10 default 4  1dPt  — Treble
 - `volume` 0..10 default 5  1dPt  — Level
+
+### Panzer V44  `PNZ`
+`urn:darkglass:panzer`
+
+- `gain` 0..10 default 5  1dPt  — Gain
+- `bass` 0..10 default 6  1dPt  — Bass
+- `middle` 0..10 default 6  1dPt  — Middle
+- `treble` 0..10 default 6  1dPt  — Treble
+- `master` 0..10 default 4  1dPt  — Master
+- `presence` 0..10 default 6  1dPt  — Presence
+- `deep` 0..10 default 6  1dPt  — Deep
+- `output_lvl` 0..10 default 4  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
+### Patchless C-III Crimson  `PL2`
+`urn:darkglass:patchless_ch2`
+
+- `volume` 0..10 default 5  1dPt  — Volume
+- `tone` 1..6 default 5  — Tone
+- `cut` 0..10 default 2  1dPt  — Cut
+- `output_lvl` 0..10 default 5  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
+### Patchless C-III Emerald  `PL1`
+`urn:darkglass:patchless_ch1`
+
+- `volume` 0..10 default 5  1dPt  — Volume
+- `bass` 0..10 default 6  1dPt  — Bass
+- `treble` 0..10 default 6  1dPt  — Treble
+- `cut` 0..10 default 2  1dPt  — Cut
+- `output_lvl` 0..10 default 6  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
 
 ### Peggy Bass  `PB`
 `urn:darkglass:neural-plugins:peggy-bass`
@@ -167,6 +349,19 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `treble` 0..10 default 4  1dPt  — Treble
 - `output_lvl` 0..10 default 2.5  1dPt  — Output Level
 
+### Phoebe SISO  `PHB`
+`urn:darkglass:phoebe`
+
+- `gain` 0..10 default 4.5  1dPt  — Gain
+- `bass` 0..10 default 6  1dPt  — Bass
+- `middle` 0..10 default 7  1dPt  — Middle
+- `treble` 0..10 default 6  1dPt  — Treble
+- `presence` 0..10 default 6  1dPt  — Presence
+- `resonance` 0..10 default 6  1dPt  — Resonance
+- `master` 0..10 default 4  1dPt  — Master
+- `output_lvl` 0..10 default 6  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
 ### SWE TC650  `SWE`
 `urn:darkglass:neural-plugins:swe`
 
@@ -181,6 +376,19 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `boostdrive` (toggle) default 0  — Boost Drive
 - `drive` 0..10 default 2  1dPt  — Drive
 - `level` 0..10 default 6.7  1dPt  — Level
+
+### Seattle SEA-100  `SLO`
+`urn:darkglass:slo100`
+
+- `overdrive` 0..10 default 4.5  1dPt  — Overdrive
+- `bass` 0..10 default 4  1dPt  — Bass
+- `middle` 0..10 default 6  1dPt  — Middle
+- `treble` 0..10 default 6  1dPt  — Treble
+- `master` 0..10 default 5  1dPt  — Master
+- `presence` 0..10 default 6  1dPt  — Presence
+- `depth` 0..10 default 7  1dPt  — Depth
+- `output_lvl` 0..10 default 4  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
 
 ### Super California  `SUC`
 `urn:darkglass:neural-plugins:super-california`
@@ -206,7 +414,20 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `treble` 0..10 default 6  1dPt  — Treble
 - `level` 0..10 default 3  1dPt  — Level
 
-## Overdrive & Distortion  (12)
+### Victory Amps The Deputy  `DEB`
+`urn:darkglass:deputy`
+
+- `bright` (toggle) default 0  — Bright
+- `gain` 0..10 default 4  1dPt  — Gain
+- `voice` 0..2 default 0  — Voice
+- `treble` 0..10 default 6  1dPt  — Treble
+- `middle` 0..10 default 7  1dPt  — Middle
+- `bass` 0..10 default 4  1dPt  — Bass
+- `master` 0..10 default 6  1dPt  — Master
+- `output_lvl` 0..10 default 7  1dPt  — Output Level
+- `cabsim` (toggle) default 1  — CabSim
+
+## Overdrive & Distortion  (18)
 
 ### Alpha Omicron  `AO`
 `urn:darkglass:AlphaOmicron`
@@ -267,6 +488,14 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `Blend` 0..100 default 50  %
 - `Volume` 0..10 default 5  1dPt
 
+### Distant Source-1  `dist1`
+`urn:darkglass:dist1`
+
+- `tone` 0..10 default 3.8  1dPt  — Tone
+- `distortion` 0..10 default 3.5  1dPt  — Distortion
+- `output` 0..10 default 5  1dPt  — Output
+- `blend` 0..10 default 10  1dPt  — Blend
+
 ### Duality Fuzz  `DUA`
 `urn:darkglass:neural-plugins:duality-fuzz`
 
@@ -298,6 +527,14 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `mid_mute` (toggle) default 0  — MID Mute
 - `hi_mute` (toggle) default 0  — HI Mute
 
+### Fuzzodon  `SMF`
+`urn:darkglass:smiley_fuzz`
+
+- `input_gain` 0..10 default 5  1dPt  — Input
+- `fuzz` 0..10 default 6.2  1dPt  — Fuzz
+- `level` 0..10 default 4  1dPt  — Level
+- `blend` 0..10 default 10  1dPt  — Blend
+
 ### Green PiRate Fuzz  `GPF`
 `urn:darkglass:neural-plugins:pirate`
 
@@ -306,6 +543,20 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `tone` 0..10 default 5  1dPt  — Tone
 - `level` 0..10 default 5  1dPt  — Level
 - `blend` 0..100 default 50  %  — Blend
+
+### Indigo Carrier  `IND`
+`urn:darkglass:indigo`
+
+- `gain` 0..10 default 5  1dPt  — Gain
+- `treble` 0..10 default 5  1dPt  — Treble
+- `level` 0..10 default 5  1dPt  — Level
+
+### Kentauri Firenze  `KEN`
+`urn:darkglass:kentauri`
+
+- `gain` 0..10 default 5  1dPt  — Gain
+- `treble` 0..10 default 5  1dPt  — Treble
+- `level` 0..10 default 5  1dPt  — Level
 
 ### Microtubes X  `MTX`
 `urn:darkglass:neural-plugins:microtubes-x`
@@ -326,6 +577,20 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `high` 0..10 default 5  1dPt  — Treble
 - `level` 0..10 default 3.5  1dPt  — Level
 - `blend` 0..10 default 10  1dPt  — Blend
+
+### Overdensity-1  `OD1`
+`urn:darkglass:od1`
+
+- `overdrive` 0..10 default 3.5  1dPt  — Overdrive
+- `level` 0..10 default 5  1dPt  — Level
+- `blend` 0..10 default 10  1dPt  — Blend
+
+### Valve Crier 808  `CRI`
+`urn:darkglass:crier`
+
+- `gain` 0..10 default 5  1dPt  — Gain
+- `treble` 0..10 default 5  1dPt  — Treble
+- `level` 0..10 default 5  1dPt  — Level
 
 ### Vintage Microtubes  `VMT`
 `urn:darkglass:VMT`
@@ -475,8 +740,10 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 `urn:darkglass:wah`
 
 - `Position` 0..10 default 0  1dPt  *quickpotDefault*
+- `Intensity` 0..10 default 5  1dPt
 - `OutLvl` -12..12 default 0  dB  — Output Level
-- `BypassAt0` (toggle) default 0  — Bypass at 0
+- `BypassAt0` (toggle) default 0  — Bypass at Pos
+- `BypassThreshold` 0..10 default 0  1dPt  — Bypass Position
 
 ### mo**erf***er  `MF`
 `urn:darkglass:moerfer`
@@ -489,7 +756,7 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `FilterPoles` [4-Pole | 2-Pole] default 1  — Filter Poles
 - `EnvDecay` [Smooth | Fast] default 1  — Env Decay
 
-## Modulation & Pitch  (14)
+## Modulation & Pitch  (10)
 
 ### Flamingo Flanger  `FLA`
 `urn:darkglass:Flanger`
@@ -500,25 +767,8 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `HPF` [Low | Mid | High] default 0
 - `Feedback` 0..10 default 5  1dPt
 
-### Flamingo Flanger  `FLA`
-`urn:darkglass:FlangerStereo`
-
-- `Depth` 0..10 default 10  1dPt
-- `Rate` 0.1..10~ default 1  Hz
-- `Blend` 0..100 default 50  %  *quickpotDefault*
-- `HPF` [Low | Mid | High] default 0
-- `Feedback` 0..10 default 5  1dPt
-
 ### Mint Chocolate Chorus  `CHO`
 `urn:darkglass:Chorus`
-
-- `Depth` 0..10 default 5  1dPt
-- `Rate` 0.1..10~ default 1.9  Hz
-- `Blend` 0..100 default 50  %  *quickpotDefault*
-- `HPF` [Low | Mid | High] default 0
-
-### Mint Chocolate Chorus  `CHO`
-`urn:darkglass:ChorusStereo`
 
 - `Depth` 0..10 default 5  1dPt
 - `Rate` 0.1..10~ default 1.9  Hz
@@ -537,24 +787,13 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `stages` [2 | 4 | 6 | 8] default 4  — Stages
 - `stphase` 0..180 default 180  — Stereo Phase
 
-### Pharos Phaser  `PHA`
-`urn:darkglass:dark-phaser#stereo`
-
-- `enabled` (toggle) default 1  — Enabled  *bypass*
-- `reset` (toggle) default 0  — Reset  *reset*
-- `Color` [250 Hz | 500 Hz | 750 Hz | 1 kHz | 1.5 kHz] default 750  Hz
-- `depth` 0..10800 default 3000  ct  — Depth
-- `rate` 0.01..20~ default 0.2  Hz  — Rate  *quickpotDefault*
-- `feedback` 0..10 default 7  1dPt  — Feedback
-- `stages` [2 | 4 | 6 | 8] default 4  — Stages
-- `stphase` 0..180 default 180  — Stereo Phase
-
 ### Pitch Bender  `PB`
 `urn:darkglass:PitchBender`
 
 - `ShiftAmount` 0..10 default 0  1dPt  — Shift Amount  *quickpotDefault*
 - `MaxShift` [-2 oct | -1 oct | -5th | -4th | -2nd | +2nd | +4th | +5th | +1 oct | +2 oct] default 24  — Max Shift
-- `OutLvl` 0..10 default 10  1dPt  — Output Level
+- `OutLvl` 0..10 default 10  1dPt  — Wet Level
+- `DryLevel` 0..10 default 0  1dPt  — Dry Level
 
 ### Pitch Shifter  `PS`
 `urn:darkglass:PitchShifter`
@@ -596,16 +835,6 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `depth` 0..100 default 80  %  — Depth
 - `stphase` 0..180 default 180  — Stereo Phase
 
-### Tremora Tremolo  `TRE`
-`urn:darkglass:dark-tremolo#stereo`
-
-- `enabled` (toggle) default 1  — Enabled  *bypass*
-- `reset` (toggle) default 0  — Reset  *reset*
-- `rate` 0.1..20~ default 5.5  Hz  — Rate  *quickpotDefault*
-- `shape` 0..10 default 5  1dPt  — Shape
-- `depth` 0..100 default 80  %  — Depth
-- `stphase` 0..180 default 180  — Stereo Phase
-
 ### Vibralis Vibrato  `VIB`
 `urn:darkglass:dm-Vibrato`
 
@@ -615,7 +844,7 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `depth` 0..100 default 30  %  — Depth
 - `shape` [Sine | Triangle] default 1  — Shape
 
-## Delays & Reverbs  (13)
+## Delays & Reverbs  (8)
 
 ### Analog Delay  `AD`
 `urn:darkglass:AnalogDelay`
@@ -641,18 +870,6 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 
 ### Hall Reverb  `HAL`
 `urn:darkglass:HallReverb`
-
-- `Dry` 0..10 default 10  1dPt
-- `Wet` 0..10 default 5  1dPt  *quickpotDefault*
-- `Decay` 0..10 default 5  1dPt
-- `Modulation` 0..10 default 5  1dPt
-- `Damping` 0..10 default 5  1dPt
-- `HiCut` 0..10 default 0  1dPt  — High Cut
-- `LoCut` 0..10 default 0  1dPt  — Low Cut
-- `Trails` (toggle) default 0
-
-### Hall Reverb  `HAL`
-`urn:darkglass:HallReverbStereo`
 
 - `Dry` 0..10 default 10  1dPt
 - `Wet` 0..10 default 5  1dPt  *quickpotDefault*
@@ -690,32 +907,8 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `LoCut` 0..10 default 0  1dPt  — Low Cut
 - `Trails` (toggle) default 0
 
-### Plate Reverb  `PLA`
-`urn:darkglass:PlateReverbStereo`
-
-- `Dry` 0..10 default 10  1dPt
-- `Wet` 0..10 default 5  1dPt  *quickpotDefault*
-- `Decay` 0..10 default 5  1dPt
-- `Modulation` 0..10 default 5  1dPt
-- `Damping` 0..10 default 5  1dPt
-- `HiCut` 0..10 default 0  1dPt  — High Cut
-- `LoCut` 0..10 default 0  1dPt  — Low Cut
-- `Trails` (toggle) default 0
-
 ### Room Reverb  `ROO`
 `urn:darkglass:RoomReverb`
-
-- `Dry` 0..10 default 10  1dPt
-- `Wet` 0..10 default 5  1dPt  *quickpotDefault*
-- `Decay` 0..10 default 5  1dPt
-- `Modulation` 0..10 default 5  1dPt
-- `Damping` 0..10 default 5  1dPt
-- `HiCut` 0..10 default 0  1dPt  — High Cut
-- `LoCut` 0..10 default 0  1dPt  — Low Cut
-- `Trails` (toggle) default 0
-
-### Room Reverb  `ROO`
-`urn:darkglass:RoomReverbStereo`
 
 - `Dry` 0..10 default 10  1dPt
 - `Wet` 0..10 default 5  1dPt  *quickpotDefault*
@@ -739,19 +932,6 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `Pitch` [Dark | Bright] default 1
 - `Trails` (toggle) default 0
 
-### Shimmer Reverb  `SHI`
-`urn:darkglass:ShimmerReverbStereo`
-
-- `Dry` 0..10 default 10  1dPt
-- `Wet` 0..10 default 5  1dPt  *quickpotDefault*
-- `Decay` 0..10 default 5  1dPt
-- `Modulation` 0..10 default 5  1dPt
-- `Damping` 0..10 default 5  1dPt
-- `HiCut` 0..10 default 0  1dPt  — High Cut
-- `LoCut` 0..10 default 0  1dPt  — Low Cut
-- `Pitch` [Dark | Bright] default 1
-- `Trails` (toggle) default 0
-
 ### Spring Reverb  `SPR`
 `urn:darkglass:spring-reverb`
 
@@ -763,18 +943,7 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `modulation` 0..10 default 0  1dPt  — Modulation
 - `trails` (toggle) default 0  — Trails
 
-### Spring Reverb  `SPR`
-`urn:darkglass:spring-reverb#stereo`
-
-- `dry` 0..10 default 10  1dPt  — Dry
-- `wet` 0..10 default 2  1dPt  — Wet
-- `lenght` 0..10 default 5  1dPt  — Lenght
-- `tension` 0..10 default 8  1dPt  — Tension
-- `tone` 0..10 default 5  1dPt  — Tone
-- `modulation` 0..10 default 0  1dPt  — Modulation
-- `trails` (toggle) default 0  — Trails
-
-## Utilities  (28)
+## Utilities  (15)
 
 ### Axioma Mono Synth  `AXO`
 `urn:darkglass:axioma_synth`
@@ -805,12 +974,6 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `arp_pattern` [Up | Down | Up/Down | Random] default 0  — Pattern
 - `arp_octaves` 1..3 default 1  — Octave Range
 
-### Expression Pedal  ``
-`urn:darkglass-anagram:exp-pedal`
-
-- `min` 0..1 default 0.00015  — Minimum
-- `max` 0..1 default 0.526  — Maximum
-
 ### FX loop  `FXL`
 `urn:darkglass-anagram:fxloop`
 
@@ -826,81 +989,11 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `Gain` -40.1..20 default 0  dB  *quickpotDefault*
 - `PolarityInversion` (toggle) default 0  — Invert Polarity
 
-### LP3  ``
-`http://looperlative.com/plugins/lp3-anagram`
-
-- `rec_dub` (toggle) default 0  — Rec/Dub
-- `play_stop` (toggle) default 0  — Play/Stop
-- `undo` (toggle) default 0  — Undo
-- `redo` (toggle) default 0  — Redo
-- `erase_all` (toggle) default 0  — Erase
-- `wetLevel` -30..0 default 0  dB  — Wet Level
-- `slotNumber` 1..126 default 1  — Slot Number
-- `dryLevel` 0..1 default 1  — Dry Level
-- `waveform` (toggle) default 0  — Waveform
-- `stop` (toggle) default 0  — Stop
-
-### Level Meter  ``
-`http://gareus.org/oss/lv2/modmeter`
-
-- `reset` (toggle) default 0  — Reset Peak Hold
-
-### MIDI CC helper  ``
-`urn:darkglass-anagram:midi-cc-helper`
-
-- `in0` 0..127 default 0  — In0
-- `in1` 0..127 default 0  — In1
-- `in2` 0..127 default 0  — In2
-- `in3` 0..127 default 0  — In3
-- `in4` 0..127 default 0  — In4
-- `in5` 0..127 default 0  — In5
-- `in6` 0..127 default 0  — In6
-- `in7` 0..127 default 0  — In7
-- `in8` 0..127 default 0  — In8
-- `in9` 0..127 default 0  — In9
-
-### MIDI Program Change Generator  ``
-`urn:darkglass-anagram:midi-pc-gen`
-
-- `trigger` (toggle) default 0  — Trigger
-
 ### Merge  `MRG`
 `urn:darkglass-anagram:merge`
 
 - `Blend` 0..100 default 50  %  *quickpotDefault*
 - `Level` -24..6 default 0  dB
-
-### Meters  ``
-`urn:darkglass-anagram:meters`
-
-- `InputClipLvl` 0.001..1 default 1  — Input Clip Level
-
-### Mixer  `MIX`
-`urn:darkglass-anagram:mixer`
-
-- `HpLVol` -30..6 default 0  dB  — HP L Volume
-- `HpRVol` -30..6 default 0  dB  — HP R Volume
-- `XlrLVol` -30..6 default 0  dB  — XLR L Volume
-- `XlrRVol` -30..6 default 0  dB  — XLR R Volume
-- `TrsLVol` -30..6 default 0  dB  — TRS L Volume
-- `TrsRVol` -30..6 default 0  dB  — TRS R Volume
-- `HpLMute` (toggle) default 0  — HP L Mute
-- `HpRMute` (toggle) default 0  — Hp R Mute
-- `XlrLMute` (toggle) default 0  — XLR L Mute
-- `XlrRMute` (toggle) default 0  — XLR R Mute
-- `TrsLMute` (toggle) default 0  — TRS L Mute
-- `TrsRMute` (toggle) default 0  — TRS R Mute
-- `HpLMasterVolLink` (toggle) default 1  — HP L Master Vol Link
-- `HpRMasterVolLink` (toggle) default 1  — HP R Master Vol Link
-- `XlrLMasterVolLink` (toggle) default 1  — XLR L Master Vol Link
-- `XlrRMasterVolLink` (toggle) default 1  — XLR R Master Vol Link
-- `TrsLMasterVolLink` (toggle) default 1  — TRS L Master Vol Link
-- `TrsRMasterVolLink` (toggle) default 1  — TRS R Master Vol Link
-- `USBMasterVolLink` (toggle) default 1  — USB Master Vol Link
-- `BTMasterVolLink` (toggle) default 1  — Bluetooth Master Vol Link
-- `BTRouting` 0..31 default 31  — Bluetooth Routing Bit Mask
-- `MasterVol` -30..6 default -12  dB  — Master Volume
-- `MasterMute` (toggle) default 0  — Master Mute
 
 ### Neural Amp  `NA`
 `urn:darkglass:neural:amp`
@@ -983,43 +1076,6 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `HSwidth` 0..1 default 0.33  — Highshelf W
 - `HSgain` -18..18 default 0  dB  — Highshelf Gain
 
-### Parametric EQ  `PEQ`
-`urn:darkglass:fil4#stereo`
-
-- `enable` (toggle) default 1  — Enable  *bypass*
-- `gain` -18..18 default 0  dB  — Gain
-- `peakreset` (toggle) default 1  — Reset Peak Hold
-- `HighPass` (toggle) default 0  — Highpass
-- `HPfreq` 5..1250~ default 20  Hz  — Highpass Frequency
-- `HPQ` 0..1.4 default 0.7  — Highpass Resonance
-- `LowPass` (toggle) default 0  — Lowpass
-- `LPfreq` 500..20000~ default 20000  Hz  — Lowpass Frequency
-- `LPQ` 0..1.4 default 1  — Lowpass Resonance
-- `LSsec` (toggle) default 1  — Lowshelf
-- `LSfreq` 25..300~ default 80  Hz  — Lowshelf Freq
-- `LSwidth` 0..1 default 0.33  — Lowshelf Width
-- `LSgain` -18..18 default 0  dB  — Lowshelf Gain  *quickpotDefault*
-- `sec1` (toggle) default 1  — Section 1
-- `freq1` 20..320~ default 160  Hz  — Frequency 1
-- `width1` 0..1 default 0.5  — Width 1
-- `gain1` -18..18 default 0  dB  — Gain 1
-- `sec2` (toggle) default 1  — Section 2
-- `freq2` 80..1250~ default 397  Hz  — Frequency 2
-- `width2` 0..1 default 0.5  — Width 2
-- `gain2` -18..18 default 0  dB  — Gain 2
-- `sec3` (toggle) default 1  — Section 3
-- `freq3` 320..5000~ default 1250  Hz  — Frequency 3
-- `width3` 0..1 default 0.5  — Width 3
-- `gain3` -18..18 default 0  dB  — Gain 3
-- `sec4` (toggle) default 1  — Section 4
-- `freq4` 1250..20000~ default 2500  Hz  — Frequency 4
-- `width4` 0..1 default 0.5  — Width 4
-- `gain4` -18..18 default 0  dB  — Gain 4
-- `HSsec` (toggle) default 1  — Highshelf
-- `HSfreq` 1500..16000~ default 8000  Hz  — Highshelf Freq
-- `HSwidth` 0..1 default 0.33  — Highshelf W
-- `HSgain` -18..18 default 0  dB  — Highshelf Gain
-
 ### Pheral 91 Phaser  `P91`
 `urn:darkglass:pheral91`
 
@@ -1043,16 +1099,6 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `ThroughLevel` -24..6 default 0  dB  — Through Level
 - `FXloopIOconfig` [SendReturnMM | SendReturnMST | SendReturnSTST | InsertExp | Undefined] default 4  — FXloop IO config
 
-### Sine wave generator  ``
-`urn:darkglass-anagram:sine-gen`
-
-- `freq` 20..20000~ default 100  Hz  — Frequency
-
-### Spectrum Analyzer  ``
-`http://gareus.org/oss/lv2/modspectre`
-
-- `response` 0.01..10~ default 1  Hz  — Response Time
-
 ### Split  `SPL`
 `urn:darkglass-anagram:split`
 
@@ -1060,37 +1106,6 @@ The stock blocks of an Anagram on firmware v1.19.2.24, read from the device itse
 - `LevelRow2` -24..6 default 0  dB  — Level Row 2
 - `Crossover` [Off | 1 Lo, 2 Hi | 1 Hi, 2 Lo] default 0
 - `CrossoverFreq` 20..20000~ default 100  Hz  — Crossover Freq
-
-### TONE3000 NAM Loader  `T3K`
-`urn:darkglass:neural:tone3000`
-
-- `enabled` (toggle) default 1  — Enabled  *bypass*
-- `reset` (toggle) default 0  — Reset  *reset*
-- `INPUT` -20..20 default 0  dB  — Input  *quickpotDefault*
-- `OUTPUT` -20..20 default 0  dB  — Output
-- `S100Hz` -12..12 default 0  dB  — 100 Hz
-- `S200Hz` -12..12 default 0  dB  — 200 Hz
-- `S400Hz` -12..12 default 0  dB  — 400 Hz
-- `S800Hz` -12..12 default 0  dB  — 800 Hz
-- `S1600Hz` -12..12 default 0  dB  — 1.6 kHz
-- `S3200Hz` -12..12 default 0  dB  — 3.2 kHz
-- `EQPOS` [Off | PRE | POST] default 2  — EQpos
-- `Blend` 0..100 default 100  %
-- `SlimSize` [Lite | Full] default 1  — Slimmable Size
-
-### Tone3000 Cabinet  `T3K`
-`urn:darkglass-anagram:cabinet-tone3000#stereo`
-
-- `enabled` (toggle) default 1  — Enabled  *bypass*
-- `reset` (toggle) default 0  — Reset  *reset*
-- `Blend` 0..100 default 100  %
-- `Level` -12..12 default 0  dB  *quickpotDefault*
-
-### Tuner  `TUN`
-`urn:darkglass:Tuner`
-
-- `Mute` (toggle) default 1
-- `Reference` 420..460 default 440  Hz
 
 ### User Cabinet  `CAB`
 `urn:darkglass-anagram:cabinet-user`
